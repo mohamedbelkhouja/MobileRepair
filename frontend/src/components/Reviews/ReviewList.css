@@ -1,0 +1,128 @@
+/* Container principal de la page */
+.review-page {
+  background: linear-gradient(rgba(8, 0, 58, 0.7), rgba(8, 0, 58, 0.7));
+  min-height: 100vh;
+  padding-top: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Container des avis */
+.review-list-container {
+  max-width: 700px;
+  width: 100%;
+  margin: 30px auto;
+  padding: 30px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Chaque avis */
+.review-item {
+  border-bottom: 1px solid #ccc;
+  padding: 12px 0;
+  margin-bottom: 15px;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 8px;
+}
+
+.profile-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+
+/* Nom de l'utilisateur */
+.review-user {
+  font-weight: bold;
+  color: #212ea0;
+  margin: 0;
+}
+
+/* Note de l'avis */
+.review-rating {
+  font-size: 0.9rem;
+  color: #ffb400;
+  margin: 0;
+}
+
+/* Message de l'avis */
+.review-message {
+  margin-bottom: 5px;
+}
+
+/* Date de l'avis */
+.review-date {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* Actions (modifier / supprimer / enregistrer / annuler) */
+.actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  transition: 0.2s;
+}
+
+.btn.edit {
+  background: #007bff;
+  color: white;
+}
+.btn.edit:hover {
+  background: #0056b3;
+}
+
+.btn.save {
+  background: #28a745;
+  color: white;
+}
+.btn.save:hover {
+  background: #1e7e34;
+}
+
+.btn.cancel {
+  background: #6c757d;
+  color: white;
+}
+.btn.cancel:hover {
+  background: #565e64;
+}
+
+.btn.delete {
+  background: #dc3545;
+  color: white;
+}
+.btn.delete:hover {
+  background: #a71d2a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .review-list-container {
+    margin: 20px;
+    padding: 20px;
+  }
+  .review-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}

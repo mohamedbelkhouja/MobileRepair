@@ -1,0 +1,62 @@
+.device-edit {
+  min-height: 100vh; /* occupe toute la hauteur de la page */
+  background-color: #4F4972; /* même fond violet */
+  padding-top: 80px; /* espace en haut pour navbar */
+  color: white;
+}
+
+.device-edit-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  font-size: 13px;
+}
+
+.device-edit-container h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+/* Style inputs et labels pour bien s'afficher */
+
+.device-edit form label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: bold;
+}
+
+.device-edit form input,
+.device-edit form textarea,
+.device-edit form select {
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 1rem;
+  border-radius: 5px;
+  border: none;
+  font-size: 1rem;
+}
+
+.device-edit form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Boutons */
+
+.device-edit button {
+  margin-top: 1.5rem;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.device-edit button:hover {
+  background-color: #0056b3;
+}

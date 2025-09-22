@@ -1,0 +1,108 @@
+/* --- CSS global pour s'assurer que le body prend toute la hauteur --- */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* --- Page ticket --- */
+.ticket-page {
+  background: linear-gradient(rgba(8, 0, 58, 0.7), rgba(8, 0, 58, 0.7));
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* centre horizontalement le formulaire */
+  align-items: flex-start; /* top align, tu peux mettre center si tu veux centrer verticalement */
+  padding: 100px 20px 50px 20px; /* espace sous la navbar et padding général */
+  box-sizing: border-box;
+}
+
+/* --- Container formulaire --- */
+.ticket-container {
+  max-width: 700px;
+  width: 100%;
+  padding: 30px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Titre --- */
+.ticket-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #212ea0;
+}
+
+/* --- Formulaire --- */
+.ticket-form .form-group {
+  margin-bottom: 20px;
+}
+
+.ticket-form input,
+.ticket-form select,
+.ticket-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.ticket-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.ticket-form button {
+  background-color: #212ea0;
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.ticket-form button:hover {
+  background-color: #1b258c;
+}
+
+/* --- Messages succès / erreur --- */
+.success-msg {
+  color: green;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.error-msg {
+  color: red;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 15px;
+}
+
+/* --- PDF Preview --- */
+.pdf-preview {
+  margin-top: 20px;
+}
+
+.pdf-preview h3 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .ticket-page {
+    padding: 80px 15px 40px 15px;
+  }
+
+  .ticket-container {
+    padding: 20px;
+  }
+}

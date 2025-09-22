@@ -1,0 +1,80 @@
+.add-device-page {
+  background: linear-gradient(rgba(8, 0, 58, 0.7), rgba(8, 0, 58, 0.7));
+  min-height: 100vh;
+  padding-top: 100px; /* Pour ne pas que le formulaire passe sous la navbar */
+}
+
+.add-device-container {
+  max-width: 700px;
+  margin: 100px auto 50px auto;
+  padding: 30px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.add-device-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #212ea0;
+}
+
+.add-device-form .form-group {
+  margin-bottom: 20px;
+}
+
+.add-device-form input,
+.add-device-form select,
+.add-device-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.add-device-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.add-device-form input[type="file"] {
+  padding: 6px;
+}
+
+.add-device-form button {
+  background-color: #212ea0;
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-device-form button:hover {
+  background-color: #1b258c;
+}
+
+.success-msg {
+  color: green;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.error-msg {
+  color: red;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+  .add-device-container {
+    margin: 80px 20px;
+    padding: 20px;
+  }
+}

@@ -1,0 +1,87 @@
+.device-list {
+  min-height: 100vh; /* occupe toute la hauteur de la page */
+  background-color: #4F4972; /* fond violet */
+  padding-top: 80px; /* évite que le contenu soit caché par la navbar */
+  color: white; /* texte lisible */
+}
+
+.device-list-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  font-size: 13px;
+}
+
+.device-list-container h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.device-list ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 2rem;
+}
+
+.device-item {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background-color: white;
+  color: black;
+  font-size: 0.9rem;
+  transition: box-shadow 0.3s ease;
+}
+
+.device-item h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.device-item p {
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+
+.device-item a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #007BFF; 
+  font-weight: 500;
+  transition: color 0.2s ease-in-out;
+}
+
+.device-item a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+.device-filters {
+  display: flex;
+  flex-wrap: wrap;       /* Permet aux filtres de passer à la ligne si l'espace est petit */
+  gap: 10px;             /* Espace entre les filtres */
+  margin-bottom: 20px;   /* Espace en dessous des filtres */
+  align-items: center;   /* Aligne les éléments verticalement */
+  background-color: #f8f9fa; /* Fond clair pour démarquer la section */
+  padding: 10px 15px;    /* Padding interne */
+  border-radius: 8px;    /* Coins arrondis */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Ombre légère */
+}
+
+.device-filters input,
+.device-filters select {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  min-width: 120px;
+}
+
+.device-filters input:focus,
+.device-filters select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 3px rgba(0, 123, 255, 0.5);
+}

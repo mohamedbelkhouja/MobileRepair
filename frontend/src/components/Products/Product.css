@@ -1,0 +1,140 @@
+/* Page background et typographie */
+.product-form-page {
+  min-height: 100vh;
+  background-color: #4F4972; /* même violet */
+  padding: 80px 1rem 2rem;   /* marge haute pour la navbar */
+  color: #ffffff;
+}
+
+/* Carte/formulaire */
+.product-form-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* Titre */
+.product-form-card h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* Labels + champs */
+.product-form-card label {
+  display: block;
+  margin: 10px 0 6px;
+  font-weight: 600;
+}
+
+.product-form-card input[type="text"],
+.product-form-card input[type="number"],
+.product-form-card input[type="file"],
+.product-form-card select,
+.product-form-card textarea {
+  width: 100%;
+  background: #ffffff;
+  color: #1f2937;            /* gris foncé pour le texte */
+  border: 1px solid #e5e7eb; /* gris clair */
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 1rem;
+  outline: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  margin-bottom: 12px;
+}
+
+.product-form-card textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* Focus states */
+.product-form-card input:focus,
+.product-form-card select:focus,
+.product-form-card textarea:focus {
+  border-color: #90caf9;          /* bleu clair */
+  box-shadow: 0 0 0 4px rgba(144, 202, 249, 0.35);
+}
+
+/* Bouton principal */
+.product-form-card .btn-primary {
+  width: 100%;
+  background-color: #007bff;   /* même bleu que tes autres boutons */
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.05s ease;
+  margin-top: 6px;
+}
+
+.product-form-card .btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.product-form-card .btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* Messages */
+.success-msg {
+  margin-top: 12px;
+  background: rgba(34, 197, 94, 0.18); /* vert */
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  color: #dcfce7;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.error-msg {
+  margin-top: 12px;
+  background: rgba(239, 68, 68, 0.18); /* rouge */
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  color: #fee2e2;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+/* Ligne/colonnes optionnelles si tu veux aligner 2 champs côte à côte */
+.product-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .product-form-grid--two {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}
+
+/* Style input file pour qu’il s’intègre mieux */
+.product-form-card input[type="file"] {
+  padding: 8px;
+  background: #fff;
+  border: 1px dashed #cbd5e1;
+}
+
+.product-form-card input[type="file"]::-file-selector-button {
+  margin-right: 10px;
+  border: none;
+  background: #f1f5f9;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.product-form-card input[type="file"]::-file-selector-button:hover {
+  background: #e2e8f0;
+}

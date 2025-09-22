@@ -1,0 +1,55 @@
+.about {
+    margin: 100px auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+}
+
+.about-left {
+    flex-basis: 40%;
+    position: relative;
+}
+
+.about-right {
+    flex-basis: 56%;
+}
+
+.about-img {
+    width: 90%;
+    border-radius: 10px;
+}
+
+.about h2 {
+    font-weight: 600;
+    font-size: 16px; /* tu avais mis font-weight à la place */
+    color: #212EA0;
+    margin: 10px 0;
+}
+
+.about p {
+    color: #676767;
+    margin-bottom: 15px;
+}
+
+/* ✅ Correction pour scroll */
+#about {
+    scroll-margin-top: 100px;
+    padding-top: 20px;
+}
+
+
+/*----------- Media Querry -----------*/
+@media(max-width:800px){
+    .about{
+        flex-direction: column;
+    }
+    .about-left{
+        flex: 100%;
+        margin: 20px;
+        order: 2;
+    }
+    .about-right{
+        flex-basis: 100%;
+    }
+}
