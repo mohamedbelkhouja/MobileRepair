@@ -10,16 +10,17 @@ class AdminUserSeeder extends Seeder
 {
     public function run()
     {
-        User::create([
-            'nom' => 'Admin',
-            'prenom' => 'Super',
-            'telephone' => '00000000',
-            'adresse' => 'Siège',
-            'description' => 'Administrateur du système',
-            'role' => 'admin',
-            'email' => 'admin@mobileexpress.com',
-            'password' => Hash::make('admin123'),
-        ]);
+        User::firstOrCreate(
+            ['email' => 'admin@mobileexpress.com'],
+            [
+                'nom' => 'Admin',
+                'prenom' => 'Super',
+                'telephone' => '00000000',
+                'adresse' => 'Siège',
+                'description' => 'Administrateur du système',
+                'role' => 'admin',
+                'password' => Hash::make('admin123'),
+            ]
+        );
     }
-    
 }

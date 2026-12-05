@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import './Devicedetail.css';
+import './DeviceDetail.css';
+import { apiUrl, storageUrl } from '../../config/api';
 
 const statusLabels = {
   in_progress: 'En cours',
@@ -22,7 +23,7 @@ const DeviceDetail = () => {
   useEffect(() => {
     const fetchDevice = async () => {
       try {
-        const res = await fetch(`http://localhost:8000/api/devices/${id}`, {
+        const res = await fetch(apiUrl(`/api/devices/${id}`), {
           headers: {
             Accept: 'application/json',
             Authorization: token ? `Bearer ${token}` : undefined,
@@ -49,7 +50,7 @@ const DeviceDetail = () => {
     if (!window.confirm('Êtes-vous sûr de vouloir supprimer cet appareil ?')) return;
 
     try {
-      const res = await fetch(`http://localhost:8000/api/devices/${device.id}`, {
+      const res = await fetch(apiUrl(`/api/devices/${device.id}`), {
         method: 'DELETE',
         headers: {
           Accept: 'application/json',
@@ -74,7 +75,7 @@ const DeviceDetail = () => {
 
   const canEdit = role === 'admin' || role === 'employe';
   const isOwner = role === 'client' && userId === device.client_id;
-  const imageUrl = device.image ? `http://localhost:8000/storage/${device.image}` : null;
+  const imageUrl = device.image ? storageUrl(device.image) : null;
 
   return (
     <div className="device-list">

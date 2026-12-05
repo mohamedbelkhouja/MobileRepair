@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Product.css";
+import { apiUrl } from "../../config/api";
 
 const ProductForm = () => {
   const [name, setName] = useState("");
@@ -32,7 +33,7 @@ const ProductForm = () => {
     }
 
     try {
-      const res = await fetch("http://localhost:8000/api/products", {
+      const res = await fetch(apiUrl("/api/products"), {
         method: "POST",
         body: formData, // Ne pas définir Content-Type manuellement
       });

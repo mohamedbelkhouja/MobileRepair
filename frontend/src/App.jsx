@@ -1,9 +1,9 @@
 import React from 'react'
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
 
-import Navbar from './components/navbar/navbar'
+import Navbar from './components/Navbar/Navbar'
 import Hero from './components/Hero/Hero'
-import Programs from './components/Programs/Programs'
+import Programs from './components/programs/Programs'
 import Title from './components/Title/Title'
 import About from './components/About/About'
 import Avis from './components/Avis/Avis'

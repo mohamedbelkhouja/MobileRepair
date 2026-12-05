@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import axios from "axios";
-import "./ticketform.css";
+import "./TicketForm.css";
+import { API_BASE_URL } from "../../config/api";
 
-const API_BASE = "http://localhost:8000";
+const API_BASE = API_BASE_URL;
 
 const TicketForm = () => {
   const [formData, setFormData] = useState({

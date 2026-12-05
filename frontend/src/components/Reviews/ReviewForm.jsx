@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./ReviewForm.css";
+import { apiUrl } from "../../config/api";
 
 export default function ReviewForm({ onReviewAdded = () => {} }) {
   const [message, setMessage] = useState("");
@@ -17,7 +18,7 @@ export default function ReviewForm({ onReviewAdded = () => {} }) {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.post(
-        "http://127.0.0.1:8000/api/reviews",
+        apiUrl("/api/reviews"),
         { message, rating },
         { headers: { Authorization: `Bearer ${token}` } }
       );

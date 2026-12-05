@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import "./ProductDetail.css";
+import { apiUrl, storageUrl } from "../../config/api";
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -14,7 +15,7 @@ const ProductDetail = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const res = await fetch(`http://localhost:8000/api/products/${id}`);
+        const res = await fetch(apiUrl(`/api/products/${id}`));
         const data = await res.json();
         setProduct(data);
       } catch (err) {
@@ -32,7 +33,7 @@ const ProductDetail = () => {
   const handleDelete = async () => {
     if (window.confirm("⚠️ Voulez-vous vraiment supprimer ce produit ?")) {
       try {
-        const res = await fetch(`http://localhost:8000/api/products/${product.id}`, {
+        const res = await fetch(apiUrl(`/api/products/${product.id}`), {
           method: "DELETE",
           headers: {
             Authorization: token ? `Bearer ${token}` : undefined,
@@ -52,7 +53,7 @@ const ProductDetail = () => {
       <div className="product-detail-container">
         <div className="product-detail-card">
           {product.image ? (
-            <img src={`http://localhost:8000/storage/${product.image}`} alt={product.name} />
+            <img src={storageUrl(product.image)} alt={product.name} />
           ) : (
             <div className="no-image">Pas d'image</div>
           )}

@@ -12,6 +12,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\ReviewController;
 use App\Exports\TicketsExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 
 
@@ -23,9 +24,13 @@ use App\Exports\TicketsExport;
 
 Route::middleware('api')->group(function () {
 
-    // Test CORS
+    // Test CORS & healthcheck
     Route::get('/test-cors', function () {
         return response()->json(['message' => 'OK']);
+    });
+
+    Route::get('/health', function () {
+        return response()->json(['status' => 'ok']);
     });
 
     // Auth publiques

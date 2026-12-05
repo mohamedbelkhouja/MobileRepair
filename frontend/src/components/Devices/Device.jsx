@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './Device.css';
 import Footer from '../Footer/Footer';
+import { apiUrl } from '../../config/api';
 
 const Device = () => {
   const [clients, setClients] = useState([]);
@@ -23,7 +24,7 @@ const Device = () => {
 
   // 🔹 Charger les clients (ne pas toucher cette partie)
   useEffect(() => {
-    fetch('http://localhost:8000/api/clients', { cache: 'no-store' })
+    fetch(apiUrl('/api/clients'), { cache: 'no-store' })
       .then(res => res.json())
       .then(data => setClients(data))
       .catch(err => console.error('Erreur chargement clients:', err));
@@ -85,7 +86,7 @@ const Device = () => {
     }
 
     try {
-      const response = await fetch('http://localhost:8000/api/devices', {
+      const response = await fetch(apiUrl('/api/devices'), {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import './Password.css';
+import { apiUrl } from '../../config/api';
 
 export default function Password() {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -20,7 +21,7 @@ export default function Password() {
       const token = localStorage.getItem('token');
       if (!token) throw new Error('Utilisateur non connecté');
 
-      const response = await axios.get('http://127.0.0.1:8000/api/me', {
+      const response = await axios.get(apiUrl('/api/me'), {
         headers: { Authorization: `Bearer ${token}` },
       });
       console.log('✅ Utilisateur connecté :', response.data);
@@ -48,7 +49,7 @@ export default function Password() {
       if (!token) throw new Error('Utilisateur non connecté');
 
       const response = await axios.post(
-        'http://127.0.0.1:8000/api/change-password',
+        apiUrl('/api/change-password'),
         {
           current_password: currentPassword,
           new_password: newPassword,

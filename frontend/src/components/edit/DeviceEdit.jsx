@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import './DeviceEdit.css';
+import { apiUrl } from '../../config/api';
 
 const DeviceEdit = () => {
   const { id } = useParams();
@@ -30,7 +31,7 @@ const DeviceEdit = () => {
     if (!token) return;
     const fetchClients = async () => {
       try {
-        const res = await fetch('http://localhost:8000/api/clients', {
+        const res = await fetch(apiUrl('/api/clients'), {
           headers: { 'Authorization': `Bearer ${token}` },
         });
         if (!res.ok) throw new Error('Impossible de charger les clients');
@@ -53,7 +54,7 @@ const DeviceEdit = () => {
 
     const fetchDevice = async () => {
       try {
-        const res = await fetch(`http://localhost:8000/api/devices/${id}`, {
+        const res = await fetch(apiUrl(`/api/devices/${id}`), {
           headers: { 'Authorization': `Bearer ${token}` },
         });
         if (!res.ok) throw new Error('Impossible de charger l’appareil');
@@ -96,7 +97,7 @@ const DeviceEdit = () => {
     setError('');
     setSuccess('');
     try {
-      const res = await fetch(`http://localhost:8000/api/devices/${id}`, {
+      const res = await fetch(apiUrl(`/api/devices/${id}`), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

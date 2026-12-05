@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import './ProfilePictureUpload.css'
+import { apiUrl } from "../../config/api";
 
 const ProfilePictureUpload = () => {
   const [file, setFile] = useState(null);
@@ -26,7 +27,7 @@ const ProfilePictureUpload = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.post(
-        "http://127.0.0.1:8000/api/upload-profile-picture",
+        apiUrl("/api/upload-profile-picture"),
         formData,
         {
           headers: {

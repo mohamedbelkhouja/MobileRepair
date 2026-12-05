@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./ReviewList.css";
+import { apiUrl, storageUrl } from "../../config/api";
 
 export default function ReviewList() {
   const [reviews, setReviews] = useState([]);
@@ -17,7 +18,7 @@ export default function ReviewList() {
   const fetchCurrentUser = async () => {
     try {
       const token = localStorage.getItem("token");
-      const response = await axios.get("http://127.0.0.1:8000/api/me", {
+      const response = await axios.get(apiUrl("/api/me"), {
         headers: { Authorization: `Bearer ${token}` },
       });
       setCurrentUser(response.data);
@@ -29,7 +30,7 @@ export default function ReviewList() {
   const fetchReviews = async () => {
     try {
       const token = localStorage.getItem("token");
-      const response = await axios.get("http://127.0.0.1:8000/api/reviews", {
+      const response = await axios.get(apiUrl("/api/reviews"), {
         headers: { Authorization: `Bearer ${token}` },
       });
       setReviews(response.data);
@@ -53,7 +54,7 @@ export default function ReviewList() {
   const saveEdit = async (id) => {
     try {
       const token = localStorage.getItem("token");
-      await axios.put(`http://127.0.0.1:8000/api/reviews/${id}`, editForm, {
+      await axios.put(apiUrl(`/api/reviews/${id}`), editForm, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setReviews((prev) =>
@@ -70,7 +71,7 @@ export default function ReviewList() {
 
     try {
       const token = localStorage.getItem("token");
-      await axios.delete(`http://127.0.0.1:8000/api/reviews/${id}`, {
+      await axios.delete(apiUrl(`/api/reviews/${id}`), {
         headers: { Authorization: `Bearer ${token}` },
       });
       setReviews((prev) => prev.filter((rev) => rev.id !== id));
@@ -103,7 +104,7 @@ export default function ReviewList() {
                     <img
                       src={
                         review.user?.profile_picture
-                          ? `http://127.0.0.1:8000/storage/${review.user.profile_picture}`
+                          ? storageUrl(review.user.profile_picture)
                           : "/profile.jfif" // <-- image par défaut
                       }
                       alt="Profile"

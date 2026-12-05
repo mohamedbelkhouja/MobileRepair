@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import ReviewForm from "./ReviewForm";
 import ReviewList from "./ReviewList";
 import axios from "axios";
+import { apiUrl } from "../../config/api";
 
 export default function ReviewPage() {
   const [reviews, setReviews] = useState([]);
@@ -11,7 +12,7 @@ export default function ReviewPage() {
     const fetchReviews = async () => {
       try {
         const token = localStorage.getItem("token"); // si API protégée
-        const response = await axios.get("http://127.0.0.1:8000/api/reviews", {
+        const response = await axios.get(apiUrl("/api/reviews"), {
           headers: { Authorization: `Bearer ${token}` },
         });
         setReviews(response.data); // Assurez-vous que response.data contient les users

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './DeviceList.css';
+import { apiUrl } from '../../config/api';
 
 const DeviceList = () => {
   const [devices, setDevices] = useState([]);
@@ -29,7 +30,7 @@ const DeviceList = () => {
   useEffect(() => {
     const fetchDevices = async () => {
       try {
-        const res = await fetch('http://127.0.0.1:8000/api/devices', {
+        const res = await fetch(apiUrl('/api/devices'), {
           headers: {
             Accept: 'application/json',
             Authorization: `Bearer ${token}`, // ✅ On envoie le token ici

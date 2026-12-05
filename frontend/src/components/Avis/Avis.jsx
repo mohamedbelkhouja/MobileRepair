@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import axios from 'axios';
 import './Avis.css';
+import { apiUrl, storageUrl } from '../../config/api';
 
 const Avis = () => {
   const slider = useRef();
@@ -12,7 +13,7 @@ const Avis = () => {
     const fetchReviews = async () => {
       try {
         const token = localStorage.getItem("token");
-        const response = await axios.get("http://127.0.0.1:8000/api/reviews", {
+        const response = await axios.get(apiUrl("/api/reviews"), {
           headers: { Authorization: `Bearer ${token}` },
         });
         setReviews(response.data);
@@ -72,7 +73,7 @@ const Avis = () => {
                     <img
                       src={
                         review.user?.profile_picture
-                          ? `http://127.0.0.1:8000/storage/${review.user.profile_picture}`
+                          ? storageUrl(review.user.profile_picture)
                           : "/profile.jfif" // image par défaut depuis public/
                       }
                       alt="Profile"

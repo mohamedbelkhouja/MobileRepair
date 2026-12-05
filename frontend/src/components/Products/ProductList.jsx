@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./ProductList.css";
+import { apiUrl, storageUrl } from "../../config/api";
 
 const ProductList = () => {
   const [products, setProducts] = useState([]);
@@ -13,7 +14,7 @@ const ProductList = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await fetch("http://localhost:8000/api/products", {
+        const res = await fetch(apiUrl("/api/products"), {
           headers: {
             Accept: "application/json",
             Authorization: token ? `Bearer ${token}` : undefined,
@@ -58,7 +59,7 @@ const ProductList = () => {
                     {prod.image ? (
                       <Link to={`/products/${prod.id}`}>
                         <img
-                          src={`http://localhost:8000/storage/${prod.image}`}
+                          src={storageUrl(prod.image)}
                           alt={prod.name}
                         />
                       </Link>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "./EditProduct.css";
+import { apiUrl } from "../../config/api";
 
 const EditProduct = () => {
   const { id } = useParams();
@@ -14,7 +15,7 @@ const EditProduct = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const res = await fetch(`http://localhost:8000/api/products/${id}`, {
+        const res = await fetch(apiUrl(`/api/products/${id}`), {
           headers: {
             Accept: "application/json",
             Authorization: token ? `Bearer ${token}` : undefined,
@@ -42,7 +43,7 @@ const EditProduct = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch(`http://localhost:8000/api/products/${id}`, {
+      const res = await fetch(apiUrl(`/api/products/${id}`), {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

@@ -20,14 +20,21 @@ Full-stack mobile repair shop management application built with a **Laravel 10**
 
 ```text
 MobileRepair/
-├── backend/          # Laravel 10 API & database migrations/seeders
+├── backend/                  # Laravel 10 API, migrations, seeders, Dockerfile & railway.toml
 │   ├── app/
 │   ├── config/
 │   ├── database/
-│   └── routes/api.php
-└── frontend/         # React + Vite SPA
+│   ├── docker/entrypoint.sh
+│   ├── routes/api.php
+│   ├── Dockerfile
+│   └── railway.toml
+└── frontend/                 # React + Vite SPA, Dockerfile & railway.toml
     ├── public/
-    └── src/components/
+    ├── src/config/api.js     # Reads VITE_API_URL (defaults to http://localhost:8000)
+    ├── src/components/
+    ├── Dockerfile
+    ├── nginx.conf.template
+    └── railway.toml
 ```
 
 ## Prerequisites
@@ -64,6 +71,8 @@ APP_NAME=MobileRepair
 APP_ENV=local
 APP_DEBUG=true
 APP_URL=http://localhost:8000
+CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+SANCTUM_STATEFUL_DOMAINS=localhost:5173
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -76,15 +85,15 @@ DB_PASSWORD=your_db_password
 MAIL_MAILER=log
 ```
 
-Create the MySQL database (`mobilerepair`), then run migrations, seed the admin user, and create the public storage symlink:
+Create the MySQL database (`mobilerepair`), then run migrations, seed the database, and create the public storage symlink:
 
 ```bash
 php artisan migrate
-php artisan db:seed --class=AdminUserSeeder
+php artisan db:seed
 php artisan storage:link
 ```
 
-> **Default Admin Credentials** (from `database/seeders/AdminUserSeeder.php`):
+> **Default Admin Credentials** (seeded by `AdminUserSeeder` via `DatabaseSeeder`):
 > - **Email**: `admin@mobileexpress.com`
 > - **Password**: `admin123`
 >
@@ -105,10 +114,17 @@ Open a new terminal in `frontend/`:
 ```bash
 cd frontend
 npm install
+cp .env.example .env
 npm run dev
 ```
 
-The frontend runs at `http://localhost:5173`. Vite proxies `/api` requests to `http://localhost:8000` (configured in `frontend/vite.config.js`).
+`frontend/.env` uses:
+
+```env
+VITE_API_URL=http://localhost:8000
+```
+
+The frontend runs at `http://localhost:5173`.
 
 ---
 
@@ -118,6 +134,7 @@ Defined in `backend/routes/api.php`:
 
 | Method | Endpoint | Auth | Description |
 | :--- | :--- | :--- | :--- |
+| `GET` | `/api/health` | Public | Healthcheck (`{ "status": "ok" }`) |
 | `GET` | `/api/test-cors` | Public | CORS health check |
 | `POST` | `/api/login` | Public | Authenticate and receive Sanctum token |
 | `POST` | `/api/register` | Public | Register a user (sends generated password via email) |
@@ -134,75 +151,35 @@ Defined in `backend/routes/api.php`:
 
 ---
 
-## Production Deployment
+## Cloud Deployment (Railway / Render / Docker)
 
-Before deploying to a server (VPS with Nginx/Apache, or separate frontend/backend hosting), review these project-specific configuration items:
+Both `backend/` and `frontend/` include production `Dockerfile` and `railway.toml` configurations:
 
-### 1. Update Hardcoded Backend URLs in the Frontend
+### Option A: Railway (Recommended)
 
-Several components in `frontend/src/components/` call `http://localhost:8000` or `http://127.0.0.1:8000` directly for API requests and `/storage/...` assets (including `Avis.jsx`, `Device.jsx`, `DeviceList.jsx`, `DeviceDetail.jsx`, `DeviceEdit.jsx`, `Login.jsx`, `Signup.jsx`, `Password.jsx`, `ProductList.jsx`, `ProductDetail.jsx`, `ProductForm.jsx`, `EditProduct.jsx`, `Programs.jsx`, `ProfilePictureUpload.jsx`, `ReviewForm.jsx`, `ReviewList.jsx`, `ReviewPage.jsx`, and `TicketForm.jsx`).
+Create a Railway project with **3 services** from this GitHub repository:
 
-Before building for production, replace `http://localhost:8000` and `http://127.0.0.1:8000` with your production API domain (or refactor them to use `import.meta.env.VITE_API_URL`), then build:
+1. **MySQL** (Railway managed MySQL database).
+2. **Backend service** (Root Directory: `backend`):
+   - Built automatically with `backend/Dockerfile` (`php:8.2-apache`, runs `migrate --force`, `db:seed --force`, and `storage:link` on boot via `backend/docker/entrypoint.sh`).
+   - Set environment variables:
+     - `APP_NAME=MobileRepair`
+     - `APP_ENV=production`
+     - `APP_DEBUG=false`
+     - `APP_KEY=` *(generate with `php artisan key:generate --show`)*
+     - `APP_URL=https://<your-backend-domain>`
+     - `DATABASE_URL=${{MySQL.MYSQL_URL}}` *(or `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`)*
+     - `DB_CONNECTION=mysql`
+     - `CORS_ALLOWED_ORIGINS=https://<your-frontend-domain>`
+     - `SANCTUM_STATEFUL_DOMAINS=<your-frontend-domain>`
+     - `MAIL_MAILER=smtp` *(or `log` if testing)* + `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`
+   - Optional: attach a persistent Volume mounted at `/var/www/html/storage/app/public` if you want uploaded images and ticket PDFs to persist across redeploys.
+3. **Frontend service** (Root Directory: `frontend`):
+   - Built automatically with `frontend/Dockerfile` (multi-stage Node build -> Nginx SPA).
+   - Set build/runtime variable:
+     - `VITE_API_URL=https://<your-backend-domain>`
 
-```bash
-cd frontend
-npm ci
-npm run build
-```
+### Option B: Manual VPS (Nginx + PHP-FPM)
 
-This generates the static bundle in `frontend/dist/`.
-
-### 2. Configure CORS and Sanctum on the Backend
-
-- **`backend/config/cors.php`**: Add your production frontend URL (e.g. `https://yourdomain.com`) to `allowed_origins`.
-- **`backend/.env`**: Set production values:
-
-```env
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=https://api.yourdomain.com
-SANCTUM_STATEFUL_DOMAINS=yourdomain.com
-
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=mobilerepair
-DB_USERNAME=mobilerepair_user
-DB_PASSWORD=strong_password
-
-MAIL_MAILER=smtp
-MAIL_HOST=your_smtp_host
-MAIL_PORT=587
-MAIL_USERNAME=your_smtp_user
-MAIL_PASSWORD=your_smtp_password
-MAIL_ENCRYPTION=tls
-MAIL_FROM_ADDRESS="no-reply@yourdomain.com"
-MAIL_FROM_NAME="${APP_NAME}"
-```
-
-### 3. Prepare the Backend on the Server
-
-```bash
-cd backend
-composer install --no-dev --optimize-autoloader
-php artisan key:generate
-php artisan migrate --force
-php artisan db:seed --class=AdminUserSeeder --force
-php artisan storage:link
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
-```
-
-Ensure `backend/storage/` and `backend/bootstrap/cache/` are writable by your web server user (e.g., `www-data`).
-
-### 4. Serve with Nginx (Example)
-
-- Point the **frontend** domain (`yourdomain.com`) root to `frontend/dist/` with `try_files $uri $uri/ /index.html;` for React Router.
-- Point the **backend** domain (`api.yourdomain.com`) root to `backend/public/` with `try_files $uri $uri/ /index.php?$query_string;` forwarded to PHP-FPM.
-- Enable HTTPS with Certbot / Let's Encrypt.
-
-### Known Notes
-
-- **Seeder structure**: Run `php artisan db:seed --class=AdminUserSeeder` rather than `php artisan db:seed` because `backend/database/seeders/DatabaseSeeder.php` does not define a `DatabaseSeeder` class wrapper, and Spatie's permission tables migration is not published in `backend/database/migrations/`.
-- **Tickets Excel export**: In `backend/routes/api.php`, `/api/tickets/export` uses `Excel::download(...)`; if you use that endpoint, ensure `use Maatwebsite\Excel\Facades\Excel;` is imported at the top of `backend/routes/api.php`.
+1. Build `frontend/` with `VITE_API_URL=https://api.yourdomain.com npm run build` and point Nginx root to `frontend/dist/` (`try_files $uri $uri/ /index.html;`).
+2. Point `api.yourdomain.com` Nginx root to `backend/public/`, configure `backend/.env`, and run `composer install --no-dev --optimize-autoloader`, `php artisan migrate --force`, `php artisan db:seed --force`, `php artisan storage:link`, and `php artisan config:cache`.

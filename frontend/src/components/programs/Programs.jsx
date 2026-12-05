@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./programs.css";
+import { apiUrl, storageUrl } from "../../config/api";
 
 const Programs = () => {
   const [products, setProducts] = useState([]);
@@ -10,7 +11,7 @@ const Programs = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await fetch("http://localhost:8000/api/products", {
+        const res = await fetch(apiUrl("/api/products"), {
           headers: {
             Accept: "application/json",
             Authorization: token ? `Bearer ${token}` : undefined,
@@ -33,7 +34,7 @@ const Programs = () => {
         {products.slice(0, 3).map((prod) => (
           <div key={prod.id} className="program-card" onClick={() => navigate(`/products/${prod.id}`)}>
             {prod.image ? (
-              <img src={`http://localhost:8000/storage/${prod.image}`} alt={prod.name} />
+              <img src={storageUrl(prod.image)} alt={prod.name} />
             ) : (
               <div className="no-image">Pas d'image</div>
             )}
