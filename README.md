@@ -2,6 +2,12 @@
 
 Full-stack mobile repair shop management application built with a **Laravel 10** REST API (`backend/`) and a **React + Vite** single-page application (`frontend/`).
 
+## Live Deployment
+
+- **Frontend (Web App)**: https://frontend-production-4f7fb1b4.up.railway.app
+- **Backend (Laravel API)**: https://backend-production-9c639796.up.railway.app
+- **API Healthcheck**: https://backend-production-9c639796.up.railway.app/api/health
+
 ## Features
 
 - **Authentication & Role-Based Access**: Token authentication via Laravel Sanctum supporting `admin`, `employe`, and `client` roles, password change, and profile picture uploads.
