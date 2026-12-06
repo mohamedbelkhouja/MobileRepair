@@ -5,8 +5,6 @@ Full-stack mobile repair shop management application built with a **Laravel 10**
 ## Live Deployment
 
 - **Frontend (Web App)**: https://frontend-production-4f7fb1b4.up.railway.app
-- **Backend (Laravel API)**: https://backend-production-9c639796.up.railway.app
-- **API Healthcheck**: https://backend-production-9c639796.up.railway.app/api/health
 
 ## Features
 
